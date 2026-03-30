@@ -1,3 +1,25 @@
 defaults:
   - override hydra/job_logging: custom
   - _self_
+
+# Mode: 'all' (filter + push), 'filter' (only filter), 'push' (only push)
+mode: all
+
+api:
+  base_url: https://inference.projects.alexandrainst.dk/v1
+  model: qwen-235b
+
+dataset:
+  name: alexandrainst/multi-wiki-qa
+  subset: da
+  split: train
+
+output:
+  hub_repo: oliverkinch/multi-wiki-qa-high-quality-subset
+  processed_dir: data/processed
+  final_dir: data/final
+
+filter:
+  max_concurrent: 1
+  max_retries: 3
+  retry_delay: 1.0
